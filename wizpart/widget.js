@@ -1,6 +1,6 @@
 (function() {
     // URL gde se nalazi tvoj bot (promeni port ako je drugačiji)
-    const BOT_URL = 'http://localhost:3000'; 
+    const BOT_URL = 'https://wizpart-backend.onrender.com/'; 
 
     const iframe = document.createElement('iframe');
     iframe.src = BOT_URL;
@@ -34,4 +34,5 @@
             iframe.style.height = '140px'; 
         }
     });
+
 })();
