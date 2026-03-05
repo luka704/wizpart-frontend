@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WizPart AI | Supported Industries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['Space Grotesk', 'monospace'] }, colors: { bgDark: '#050505', bgPanel: '#0A0A0C', wizPurple: '#7C3AED', wizFuchsia: '#D946EF', wizPink: '#EC4899' } } }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #F3F4F6; overflow-x: hidden; }
+        .glass-panel { background: rgba(10, 10, 12, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gradient-text { background: linear-gradient(135deg, #A855F7, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.2); border-radius: 10px; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; } .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAV ANIMACIJE --- */
+        .nav-link { position: relative; color: #9ca3af; transition: color 0.3s ease; padding-bottom: 2px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: #7C3AED; transition: width 0.3s ease; border-radius: 2px; }
+        .nav-link:hover { color: #ffffff; } .nav-link:hover::after { width: 100%; }
+        .active-nav-link { position: relative; color: #ffffff; padding-bottom: 2px; }
+        .active-nav-link::after { content: ''; position: absolute; width: 100%; height: 2px; bottom: 0; left: 0; background-color: #7C3AED; border-radius: 2px; }
+
+        /* --- MODAL (POPUP FORMA) ANIMACIJE --- */
+        .modal-overlay { opacity: 0; visibility: hidden; transition: all 0.3s ease-out; } .modal-overlay.open { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.95) translateY(20px); transition: all 0.3s ease-out; } .modal-overlay.open .modal-content { transform: scale(1) translateY(0); }
+        .w-input { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: white; transition: all 0.3s ease; }
+        .w-input:focus { border-color: #7C3AED; background: rgba(0,0,0,0.5); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); outline: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white flex flex-col min-h-screen pt-24">
+
+    <nav class="fixed w-full top-0 z-50 glass-panel border-b-0 border-white/5 bg-black/80">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative z-10">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" alt="WizPart Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold tracking-tight">WizPart<span class="text-purple-400">.ai</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html#platform" class="nav-link">Platform</a>
+                <a href="index.html#arhitektura" class="nav-link">Architecture</a>
+                <a href="industries.html" class="active-nav-link">Industries</a>
+                <button onclick="toggleModal()" class="ml-4 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white hover:bg-purple-600 hover:border-purple-500 transition-all duration-300 shadow-[0_0_0_rgba(124,58,237,0)] hover:shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-[1600px] mx-auto px-6 lg:px-12 pt-10 pb-16 text-center reveal active">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold mb-6">Global Deployment</div>
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 uppercase">Built for <span class="gradient-text">Complex</span> Supply Chains.</h1>
+        <p class="text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">From heavy machinery to aerospace components, WizPart AI vectorizes massive, unstructured technical catalogs into instant, conversational intelligence. Discover how we serve your sector.</p>
+    </header>
+
+    <main class="w-full max-w-[1600px] mx-auto px-6 lg:px-12 pb-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div class="glass-panel p-10 rounded-3xl border-purple-500/20 hover:border-purple-500/50 hover:bg-purple-500/5 transition-all duration-300 reveal cursor-default">
+                <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6 border border-purple-500/30">
+                    <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-purple-400 uppercase tracking-widest">Automotive & OEM</h3>
+                <p class="text-gray-400 text-base leading-relaxed">Instantly retrieve OEM parts, cross-reference VIN databases, and serve schematics.</p>
+            </div>
+             <div class="glass-panel p-10 rounded-3xl border-fuchsia-500/20 hover:border-fuchsia-500/50 hover:bg-fuchsia-500/5 transition-all duration-300 reveal cursor-default">
+                <div class="w-14 h-14 rounded-xl bg-fuchsia-500/20 flex items-center justify-center mb-6 border border-fuchsia-500/30">
+                    <svg class="w-7 h-7 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-fuchsia-400 uppercase tracking-widest">Aerospace</h3>
+                <p class="text-gray-400 text-base leading-relaxed">Navigate strict compliance documents and million-part catalogs with zero-hallucination accuracy. Ensure every bolt matches FAA standards.</p>
+            </div>
+            <div class="glass-panel p-10 rounded-3xl border-pink-500/20 hover:border-pink-500/50 hover:bg-pink-500/5 transition-all duration-300 reveal cursor-default">
+                <div class="w-14 h-14 rounded-xl bg-pink-500/20 flex items-center justify-center mb-6 border border-pink-500/30">
+                    <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-pink-400 uppercase tracking-widest">Electronics & PCBs</h3>
+                <p class="text-gray-400 text-base leading-relaxed">Parse dense datasheets for microcontrollers, resistors, and complex PCB layouts. Instantly verify voltage, tolerance, and pinout configurations.</p>
+            </div>
+            <div class="glass-panel p-10 rounded-3xl border-purple-500/20 hover:border-purple-500/50 hover:bg-purple-500/5 transition-all duration-300 reveal cursor-default">
+                <div class="w-14 h-14 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6 border border-purple-500/30">
+                    <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-purple-400 uppercase tracking-widest">Heavy Machinery</h3>
+                <p class="text-gray-400 text-base leading-relaxed">Turn massive hydraulic, pneumatic, and engine manuals into active data. Help technicians find the exact replacement part in the field instantly.</p>
+            </div>
+            <div class="glass-panel p-10 rounded-3xl border-fuchsia-500/20 hover:border-fuchsia-500/50 hover:bg-fuchsia-500/5 transition-all duration-300 reveal cursor-default">
+                <div class="w-14 h-14 rounded-xl bg-fuchsia-500/20 flex items-center justify-center mb-6 border border-fuchsia-500/30">
+                    <svg class="w-7 h-7 text-fuchsia-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-fuchsia-400 uppercase tracking-widest">Medical Devices</h3>
+                <p class="text-gray-400 text-base leading-relaxed">Securely index highly regulated medical equipment catalogs. Ensure healthcare buyers get 100% accurate specs for life-saving machinery.</p>
+            </div>
+            <div class="glass-panel p-10 rounded-3xl border-pink-500/20 hover:border-pink-500/50 hover:bg-pink-500/5 transition-all duration-300 reveal cursor-default">
+                <div class="w-14 h-14 rounded-xl bg-pink-500/20 flex items-center justify-center mb-6 border border-pink-500/30">
+                    <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-pink-400 uppercase tracking-widest">B2B Distribution</h3>
+                <p class="text-gray-400 text-base leading-relaxed">Empower sales reps to answer technical buyer queries instantly. Stop losing deals because a rep took 2 days to check a PDF with engineering.</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="border-t border-white/5 py-24 bg-black/80">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="text-4xl font-black mb-8 uppercase tracking-tighter text-white">Ready to vectorize your catalog?</h2>
+            <button onclick="toggleModal()" class="inline-block px-12 py-5 bg-purple-600 hover:bg-purple-500 text-white font-black uppercase text-sm rounded-xl transition shadow-2xl shadow-purple-500/30">Start Deployment</button>
+        </div>
+    </section>
+
+    <div id="contactModal" class="modal-overlay fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-content bg-[#0A0A0C] border border-white/10 rounded-3xl w-full max-w-lg p-8 relative shadow-[0_0_50px_rgba(124,58,237,0.2)]">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-500 hover:text-white transition-colors bg-white/5 hover:bg-white/10 rounded-full w-8 h-8 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-2xl font-black text-white mb-2 uppercase tracking-tighter">System Request</h3>
+            <p class="text-sm text-gray-400 mb-8">Enter your details to initiate the deployment protocol.</p>
+            
+            <form onsubmit="submitForm(event)" class="space-y-5">
+                <div><label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Full Name</label><input type="text" id="formName" required class="w-input w-full rounded-xl px-4 py-3 text-sm" placeholder="John Doe"></div>
+                <div><label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Corporate Email</label><input type="email" id="formEmail" required class="w-input w-full rounded-xl px-4 py-3 text-sm" placeholder="john@company.com"></div>
+                <div><label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Message / Requirements</label><textarea id="formMessage" required rows="3" class="w-input w-full rounded-xl px-4 py-3 text-sm resize-none" placeholder="We have 500 PDF catalogs..."></textarea></div>
+                <button type="submit" class="w-full py-4 mt-2 bg-purple-600 hover:bg-purple-500 text-white font-bold uppercase tracking-widest text-xs rounded-xl transition shadow-lg shadow-purple-500/25">Send Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal() { document.getElementById('contactModal').classList.toggle('open'); }
+        
+        async function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Mapirano za backend: name, email, details
+            const formData = { 
+                name: document.getElementById('formName').value, 
+                email: document.getElementById('formEmail').value, 
+                details: document.getElementById('formMessage').value 
+            };
+            
+            btn.innerHTML = "📡 CONNECTING..."; btn.disabled = true;
+
+            try {
+                const response = await fetch('http://localhost:3000/submit-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    btn.innerHTML = "✅ TRANSMITTED"; btn.classList.replace('bg-purple-600', 'bg-green-600');
+                    setTimeout(() => { toggleModal(); e.target.reset(); btn.innerHTML = originalText; btn.classList.replace('bg-green-600', 'bg-purple-600'); btn.disabled = false; }, 2000);
+                } else throw new Error('Server returned false');
+            } catch (error) {
+                btn.innerHTML = "❌ SERVER ERROR"; btn.classList.replace('bg-purple-600', 'bg-red-600');
+                setTimeout(() => { btn.innerHTML = originalText; btn.classList.replace('bg-red-600', 'bg-purple-600'); btn.disabled = false; }, 3000);
+            }
+        }
+        
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight; var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) reveals[i].classList.add("active");
+            }
+        }
+        window.addEventListener("scroll", reveal); window.onload = reveal;
+    </script>
+    <script src="widget.js" defer></script>
+</body>
+</html>

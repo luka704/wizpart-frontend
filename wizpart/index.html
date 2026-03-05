@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WizPart AI | The Ultimate Catalog Intelligence Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace']
+                    },
+                    colors: {
+                        bgDark: '#050505',
+                        bgPanel: '#0A0A0C',
+                        wizPurple: '#7C3AED',
+                        wizFuchsia: '#D946EF',
+                        wizPink: '#EC4899'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #F3F4F6; overflow-x: hidden; }
+        .glass-panel { background: rgba(10, 10, 12, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        
+        .gradient-text { background: linear-gradient(135deg, #A855F7, #EC4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.2); border-radius: 10px; }
+        
+        .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        html { scroll-padding-top: 80px; }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- PREMIUM BOT STYLES --- */
+        @keyframes meshGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .anim-fluid-purple { background: linear-gradient(-45deg, #000000, #7c3aed, #050505, #a855f7); background-size: 300% 300%; animation: meshGradient 8s ease infinite; border: 1px solid rgba(255,255,255,0.05); }
+        .glass-bot-bubble { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .glass-action-btn { background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+        .glass-action-btn:hover { background: #ffffff; color: #000000; box-shadow: 0 10px 20px rgba(255,255,255,0.2); }
+
+        /* --- NAV ANIMACIJE --- */
+        .nav-link { position: relative; color: #9ca3af; transition: color 0.3s ease; padding-bottom: 2px; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: #7C3AED; transition: width 0.3s ease; border-radius: 2px; }
+        .nav-link:hover { color: #ffffff; }
+        .nav-link:hover::after { width: 100%; }
+        
+        /* --- MODAL (POPUP FORMA) ANIMACIJE --- */
+        .modal-overlay { opacity: 0; visibility: hidden; transition: all 0.3s ease-out; }
+        .modal-overlay.open { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.95) translateY(20px); transition: all 0.3s ease-out; }
+        .modal-overlay.open .modal-content { transform: scale(1) translateY(0); }
+        .w-input { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: white; transition: all 0.3s ease; }
+        .w-input:focus { border-color: #7C3AED; background: rgba(0,0,0,0.5); box-shadow: 0 0 0 3px rgba(124,58,237,0.15); outline: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white flex flex-col min-h-screen">
+
+    <nav class="fixed w-full top-0 z-50 glass-panel border-b-0 border-white/5 bg-black/80">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative z-10">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" alt="WizPart Logo" class="w-10 h-10 object-contain">
+                <span class="text-xl font-bold tracking-tight">WizPart<span class="text-purple-400">.ai</span></span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#platform" class="nav-link">Platform</a>
+                <a href="#arhitektura" class="nav-link">Architecture</a>
+                <a href="industries.html" class="nav-link">Industries</a>
+                <button onclick="toggleModal()" class="ml-4 px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 text-white hover:bg-purple-600 hover:border-purple-500 transition-all duration-300 shadow-[0_0_0_rgba(124,58,237,0)] hover:shadow-[0_0_20px_rgba(124,58,237,0.4)]">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="home" class="max-w-7xl mx-auto px-6 pt-36 pb-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center border-b border-white/5">
+        <div class="reveal active">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span> Engine v2.0 is Live
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                Turn dead PDFs into <br><span class="gradient-text">Active Sales Bots.</span>
+            </h1>
+            <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-lg">
+                Built for companies with massive inventories. Upload thousands of pages of catalogs. We vectorize the data and deploy an AI assistant that answers technical questions with 100% precision.
+            </p>
+            <div class="flex gap-4">
+                <button onclick="toggleModal()" class="px-8 py-4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-lg transition shadow-lg shadow-purple-500/25 uppercase tracking-wider text-sm">
+                    Request Integration
+                </button>
+            </div>
+            <div class="mt-10 flex gap-8 text-[11px] text-gray-500 font-bold uppercase tracking-widest">
+                <span class="flex items-center gap-2"><svg class="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> White-label</span>
+                <span class="flex items-center gap-2"><svg class="w-4 h-4 text-purple-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg> Zero Hallucination</span>
+            </div>
+        </div>
+
+        <div class="relative w-full max-w-lg mx-auto lg:ml-auto reveal active">
+            <div class="absolute -inset-2 bg-gradient-to-r from-purple-600/20 to-pink-600/20 rounded-[2.5rem] blur-2xl"></div>
+            <div id="mockup-frame" class="relative bg-[#050505] border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.9)] rounded-[2rem] flex flex-col h-[520px] overflow-hidden transition-all duration-500">
+                <div id="mockup-header" class="bg-black/40 backdrop-blur-md px-6 py-5 border-b border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="flex gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500/60 shadow-[0_0_8px_rgba(239,68,68,0.3)]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/60 shadow-[0_0_8px_rgba(234,179,8,0.3)]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-green-500/60 shadow-[0_0_8px_rgba(34,197,94,0.3)]"></div>
+                        </div>
+                        <div class="h-4 w-px bg-white/10 ml-2"></div>
+                        <span id="mockup-status" class="text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-500">System: Ready</span>
+                    </div>
+                    <button onclick="runScenario()" class="group text-gray-500 hover:text-white transition flex items-center gap-2 text-[10px] font-black uppercase tracking-tighter bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 active:scale-95">
+                        <svg class="w-3 h-3 group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Replay
+                    </button>
+                </div>
+                <div class="flex-1 p-6 space-y-5 overflow-y-auto flex flex-col justify-end pb-12 transition-all duration-300" id="chat-content"></div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-3 p-1.5 bg-black/40 rounded-2xl border border-white/5 backdrop-blur-sm">
+                <button onclick="changeStyle('saas')" class="px-3 py-2.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all duration-300 flex flex-col items-center gap-1" id="btn-saas"><span class="opacity-50">SaaS</span><span class="text-[9px] font-normal italic lowercase">Premium UI</span></button>
+                <button onclick="changeStyle('industrial')" class="px-3 py-2.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all duration-300 flex flex-col items-center gap-1" id="btn-indus"><span class="opacity-50">Industrial</span><span class="text-[9px] font-normal italic lowercase">High Contrast</span></button>
+                <button onclick="changeStyle('matrix')" class="px-3 py-2.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all duration-300 flex flex-col items-center gap-1" id="btn-matrix"><span class="opacity-50">Terminal</span><span class="text-[9px] font-normal italic lowercase">Raw Logic</span></button>
+            </div>
+        </div>
+    </main>
+
+    <section id="platform" class="bg-black/50 py-24 border-b border-white/5 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-black mb-16 gradient-text uppercase tracking-tighter">Inventory Intelligence</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                <div class="glass-panel p-10 rounded-3xl border-purple-500/10 reveal"><div class="text-purple-400 font-bold mb-4 flex items-center gap-2 uppercase tracking-widest text-xs">Obsolete Retrieval</div><ul class="space-y-6 text-gray-500 text-sm"><li>✘ Confusion in 500-page PDFs.</li><li>✘ Bottlenecked manual cross-referencing.</li></ul></div>
+                <div class="glass-panel p-10 rounded-3xl border-fuchsia-500/20 bg-fuchsia-500/5 reveal"><div class="text-fuchsia-400 font-bold mb-4 flex items-center gap-2 uppercase tracking-widest text-xs">WizPart AI Deployment</div><ul class="space-y-6 text-gray-300 text-sm"><li>✓ Living, conversational vector database.</li><li>✓ Instant technical verification.</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="arhitektura" class="py-24 max-w-7xl mx-auto px-6 border-b border-white/5 scroll-mt-20">
+        <div class="text-center mb-20"><h2 class="text-3xl md:text-5xl font-black mb-6 uppercase tracking-tighter">System Pipeline</h2><p class="text-gray-500 max-w-2xl mx-auto font-medium">Proprietary R.A.G. architecture designed for strict technical accuracy.</p></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="glass-panel p-8 rounded-2xl relative overflow-hidden reveal"><div class="absolute top-0 right-0 text-9xl font-black text-white/5 -mt-8 -mr-8">1</div><h3 class="text-lg font-bold mb-4 uppercase">Data Ingestion</h3><div class="bg-black/50 p-4 rounded-xl font-mono text-[10px] text-gray-600 border border-white/5">Parsing Master_Catalog.pdf <span class="text-purple-500">100%</span></div></div>
+            <div class="glass-panel p-8 rounded-2xl relative overflow-hidden bg-purple-500/5 border-purple-500/10 reveal"><div class="absolute top-0 right-0 text-9xl font-black text-white/5 -mt-8 -mr-8">2</div><h3 class="text-lg font-bold mb-4 uppercase">Vectorization</h3><div class="bg-[#070912] rounded-lg p-4 font-mono text-[9px] text-gray-500">"part_id": "REL-985-24"</div></div>
+            <div class="glass-panel p-8 rounded-2xl relative overflow-hidden reveal"><div class="absolute top-0 right-0 text-9xl font-black text-white/5 -mt-8 -mr-8">3</div><h3 class="text-lg font-bold mb-4 uppercase">Injection</h3><div class="bg-[#070912] p-4 font-mono text-[10px] text-fuchsia-400">&lt;script src="wizpart.ai/v2.js"&gt;&lt;/script&gt;</div></div>
+        </div>
+    </section>
+
+    <section id="capabilities" class="py-24 bg-black/50 border-b border-white/5 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+            <div class="reveal"><div class="text-purple-400 font-black mb-2 tracking-tighter">01 // ACCURACY</div><p class="text-xs text-gray-500">Hard-coded strict data grounding.</p></div>
+            <div class="reveal"><div class="text-fuchsia-400 font-black mb-2 tracking-tighter">02 // SPEED</div><p class="text-xs text-gray-500">Sub-400ms vector search.</p></div>
+            <div class="reveal"><div class="text-pink-400 font-black mb-2 tracking-tighter">03 // PRIVACY</div><p class="text-xs text-gray-500">Isolated client instances.</p></div>
+            <div class="reveal"><div class="text-purple-500 font-black mb-2 tracking-tighter">04 // ANALYTICS</div><p class="text-xs text-gray-500">Buyer query insights.</p></div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="py-32 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center scroll-mt-20">
+        <div class="reveal">
+            <h2 class="text-5xl font-black mb-8 gradient-text uppercase tracking-tighter">Initiate <br>Deployment.</h2>
+            <button onclick="toggleModal()" class="inline-block px-12 py-5 bg-white text-black font-black uppercase text-sm rounded-xl hover:bg-purple-600 hover:text-white transition shadow-2xl">
+                Contact Founder
+            </button>
+        </div>
+        <div class="bg-[#0A0A0C] border border-white/5 p-12 rounded-[40px] relative reveal">
+            <h3 class="text-xl font-bold uppercase mb-10 text-white">Pre-requisites</h3>
+            <div class="space-y-6 text-xs text-gray-500 font-mono">
+                <div><span class="text-purple-400 font-bold uppercase tracking-widest">01. Digital Catalogs</span> (PDF/Excel)</div>
+                <div><span class="text-fuchsia-400 font-bold uppercase tracking-widest">02. Whitelisted Domain</span></div>
+                <div><span class="text-pink-400 font-bold uppercase tracking-widest">03. Brand Palette</span></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-[10px] font-mono text-gray-800 uppercase tracking-[0.5em]">
+        © 2026 WizPart AI // The Intelligence Protocol
+    </footer>
+
+    <div id="contactModal" class="modal-overlay fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-content bg-[#0A0A0C] border border-white/10 rounded-3xl w-full max-w-lg p-8 relative shadow-[0_0_50px_rgba(124,58,237,0.2)]">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-500 hover:text-white transition-colors bg-white/5 hover:bg-white/10 rounded-full w-8 h-8 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h3 class="text-2xl font-black text-white mb-2 uppercase tracking-tighter">System Request</h3>
+            <p class="text-sm text-gray-400 mb-8">Enter your details to initiate the deployment protocol.</p>
+            <form onsubmit="submitForm(event)" class="space-y-5">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Full Name</label>
+                    <input type="text" id="formName" required class="w-input w-full rounded-xl px-4 py-3 text-sm" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Corporate Email</label>
+                    <input type="email" id="formEmail" required class="w-input w-full rounded-xl px-4 py-3 text-sm" placeholder="john@company.com">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">Message / Requirements</label>
+                    <textarea id="formMessage" required rows="3" class="w-input w-full rounded-xl px-4 py-3 text-sm resize-none" placeholder="We have 500 PDF catalogs..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 mt-2 bg-purple-600 hover:bg-purple-500 text-white font-bold uppercase tracking-widest text-xs rounded-xl transition shadow-lg shadow-purple-500/25">
+                    Send Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const chatContent = document.getElementById('chat-content');
+        const mockupFrame = document.getElementById('mockup-frame');
+        const mockupStatus = document.getElementById('mockup-status');
+        const scenarios = {
+            saas: { name: "SaaS Enterprise", font: "'Inter', sans-serif", user: "Show me the technical specs for X-500.", bot: "The <b>X-500</b> is rated for 240V AC.", theme: { frame: 'bg-[#050505] border-white/10 shadow-[0_0_30px_rgba(124,58,237,0.15)]', userBubble: 'anim-fluid-purple text-white rounded-[24px] rounded-tr-[6px] shadow-[0_10px_25px_rgba(124,58,237,0.3)]', botBubble: 'glass-bot-bubble text-gray-100 rounded-[24px] rounded-tl-[6px]', btn: 'glass-action-btn text-white font-bold uppercase tracking-widest', statusColor: 'text-purple-400', thinkDot: 'bg-purple-500' } },
+            industrial: { name: "Industrial Core", font: "'Space Grotesk', sans-serif", user: "Maintenance for P-880 Pump?", bot: "Inspect seals every <b>2,500 hours</b>.", theme: { frame: 'bg-[#12110D] border-orange-500/20 shadow-[0_0_30px_rgba(249,115,22,0.1)]', userBubble: 'bg-orange-600 text-white rounded-xl rounded-tr-none shadow-lg shadow-orange-900/20 border border-orange-500/50', botBubble: 'bg-[#1A1814] border border-orange-900/30 text-orange-50 rounded-xl rounded-tl-none border-l-4 border-l-orange-500', btn: 'bg-orange-500 hover:bg-orange-400 text-white font-bold uppercase tracking-widest', statusColor: 'text-orange-500', thinkDot: 'bg-orange-500' } },
+            matrix: { name: "Logic Terminal", font: "'Courier New', monospace", user: "> query --part_id SKU-4420", bot: "> LOCATION: WAREHOUSE_B <br>> STATUS: IN_STOCK (14 units)", theme: { frame: 'bg-[#000000] border-green-500/30 shadow-[0_0_30px_rgba(34,197,94,0.15)]', userBubble: 'border border-green-500/40 bg-green-500/5 text-green-400 rounded-none shadow-[0_0_10px_rgba(34,197,94,0.1)]', botBubble: 'bg-black border border-green-900/60 text-green-500 rounded-none border-l-2 border-l-green-500 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)]', btn: 'border-2 border-green-500 text-green-500 hover:bg-green-500 hover:text-black font-mono font-bold uppercase tracking-tighter', statusColor: 'text-green-500', thinkDot: 'bg-green-500' } }
+        };
+        let currentMode = 'saas'; let runId = 0;
+        function changeStyle(mode) {
+            currentMode = mode;
+            ['saas', 'indus', 'matrix'].forEach(id => document.getElementById('btn-' + id).className = "px-3 py-2.5 text-[10px] font-black uppercase tracking-widest rounded-xl transition-all duration-300 flex flex-col items-center gap-1 border border-white/10 bg-white/5 text-gray-400");
+            const activeBtn = document.getElementById('btn-' + (mode === 'saas' ? 'saas' : mode === 'industrial' ? 'indus' : 'matrix'));
+            if(mode === 'saas') activeBtn.className += " bg-purple-500/20 border-purple-500/50 text-purple-400 shadow-[0_0_15px_rgba(124,58,237,0.2)]";
+            else if(mode === 'industrial') activeBtn.className += " bg-orange-500/20 border-orange-500/50 text-orange-400 shadow-[0_0_15px_rgba(249,115,22,0.2)]";
+            else if(mode === 'matrix') activeBtn.className += " bg-green-500/20 border-green-500/50 text-green-400 shadow-[0_0_15px_rgba(34,197,94,0.2)]";
+            runScenario();
+        }
+        async function runScenario() {
+            runId++; const localRunId = runId; const config = scenarios[currentMode]; const t = config.theme;
+            mockupFrame.className = `relative border rounded-[2rem] shadow-2xl flex flex-col h-[520px] overflow-hidden transition-all duration-700 ${t.frame}`;
+            chatContent.style.fontFamily = config.font; mockupStatus.innerText = `Mode: ${config.name}`; mockupStatus.className = `text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-500 ${t.statusColor}`;
+            chatContent.innerHTML = '';
+            const userWrapper = document.createElement('div'); userWrapper.className = 'flex justify-end opacity-0 transition-all duration-700 translate-y-2';
+            const userBubble = document.createElement('div'); userBubble.className = `text-[13px] px-5 py-3 max-w-[85%] typing-cursor font-medium leading-relaxed ${t.userBubble}`;
+            userWrapper.appendChild(userBubble); chatContent.appendChild(userWrapper);
+            setTimeout(() => userWrapper.classList.remove('opacity-0', 'translate-y-2'), 100); await new Promise(r => setTimeout(r, 600));
+            for (let i = 0; i <= config.user.length; i++) { if (localRunId !== runId) return; userBubble.innerHTML = config.user.substring(0, i); await new Promise(r => setTimeout(r, 35)); }
+            userBubble.classList.remove('typing-cursor');
+            const think = document.createElement('div'); think.className = 'flex items-center gap-3 py-2 opacity-0 transition-all duration-300';
+            think.innerHTML = `<div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full ${t.thinkDot} animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full ${t.thinkDot} animate-bounce [animation-delay:0.2s]"></span><span class="w-1.5 h-1.5 rounded-full ${t.thinkDot} animate-bounce [animation-delay:0.4s]"></span></div><span class="text-[9px] font-bold uppercase tracking-widest text-gray-500">Cross-referencing index...</span>`;
+            chatContent.appendChild(think); setTimeout(() => think.classList.remove('opacity-0'), 200); await new Promise(r => setTimeout(r, 1400)); think.remove();
+            if (localRunId !== runId) return;
+            const botWrapper = document.createElement('div'); botWrapper.className = 'flex justify-start opacity-0 transition-all duration-700 translate-x-[-10px]';
+            const botBubble = document.createElement('div'); botBubble.className = `text-[13px] px-5 py-5 max-w-[90%] leading-relaxed ${t.botBubble}`;
+            botBubble.innerHTML = `<div class="mb-5">${config.bot}</div><button class="w-full py-2.5 rounded-lg text-[9px] transition-all hover:scale-[1.02] active:scale-95 ${t.btn}">View Verified Data</button>`;
+            botWrapper.appendChild(botBubble); chatContent.appendChild(botWrapper); setTimeout(() => botWrapper.classList.remove('opacity-0', 'translate-x-[-10px]'), 50);
+        }
+
+        // ==========================================
+        // LOGIKA ZA FORMU (Gađa backend: /submit-lead)
+        // ==========================================
+        function toggleModal() {
+            document.getElementById('contactModal').classList.toggle('open');
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            // Mapiramo podatke da odgovaraju tvom Backend-u (name, email, details)
+            const formData = {
+                name: document.getElementById('formName').value,
+                email: document.getElementById('formEmail').value,
+                details: document.getElementById('formMessage').value 
+            };
+
+            btn.innerHTML = "📡 CONNECTING...";
+            btn.disabled = true;
+
+            try {
+                // Pozivamo TVOJ server
+                const response = await fetch('http://localhost:3000/submit-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+
+                if (result.success) {
+                    btn.innerHTML = "✅ TRANSMITTED";
+                    btn.classList.replace('bg-purple-600', 'bg-green-600');
+                    setTimeout(() => { 
+                        toggleModal(); 
+                        e.target.reset(); 
+                        btn.innerHTML = originalText; 
+                        btn.classList.replace('bg-green-600', 'bg-purple-600'); 
+                        btn.disabled = false; 
+                    }, 2000);
+                } else {
+                    throw new Error('Backend vratio error');
+                }
+            } catch (error) {
+                console.error('Greška pri slanju:', error);
+                btn.innerHTML = "❌ SERVER ERROR";
+                btn.classList.replace('bg-purple-600', 'bg-red-600');
+                setTimeout(() => { 
+                    btn.innerHTML = originalText; 
+                    btn.classList.replace('bg-red-600', 'bg-purple-600'); 
+                    btn.disabled = false; 
+                }, 3000);
+            }
+        }
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) reveals[i].classList.add("active");
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = () => { changeStyle('saas'); reveal(); };
+    </script>
+    <script src="widget.js" defer></script>
+</body>
+</html>
